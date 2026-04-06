@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Happy Birthday my Quad!</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* FORCE CUSTOM CURSOR EVERYWHERE */
+        html, body, *, *:hover {
+            cursor: url('cursor2.png') 15 16, auto !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff4ab 0%, #4b64a2 100%);
+            font-family: Arial, sans-serif;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin: 0 0 20px 0;
+            font-family: 'Good Vibes', cursive;
+            letter-spacing: 4px;
+            background: linear-gradient(270deg, #11852893, #4da1e5ac, #c157f38d);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            animation: gradientMove 6s ease infinite;
+             filter: drop-shadow(0 0 40px rgb(255, 234, 0));
+        }
+    
+        p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .gifts {
+            display: inline-block;
+            margin: 10px;
+            text-decoration: none;
+        }
+        
+        .gifts img {
+            max-width: 140px;
+            height: auto;
+            animation: float 3s ease-in-out infinite;
+            transition: transform 0.2s ease;
+        }
+
+        .gifts img:hover {
+            transform: scale(1.08);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .playlist {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 16px;
+    text-decoration: none;
+    color: white;
+
+    background: linear-gradient(270deg, #11852893, #4da1e5ac, #c157f38d);
+    background-size: 400% 400%;
+
+    animation: gradientMove 6s ease infinite;
+    transition: transform 0.2s ease;
+}
+
+        .playlist:hover {
+            background: #4d35ffa0;
+            transform: scale(1.1);
+        }
+
+    .bunny-img {
+    width: 300px;
+    max-width: 80%;
+    margin: 15px 0;
+    border-radius: 12px;
+}
+    </style>
+</head>
+
+<body>
+
+    <audio id="music" loop autoplay>
+        <source src="distant-lover.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+            <a class="gifts" href="kiss.gif" onclick="celebrate(event, 'kiss.gif')">
+                <img src="greenjoao.png" alt="Green Gift">
+            </a>
+
+            <a class="gifts" href="giftreceipt.png" onclick="celebrate(event, 'giftreceipt.png')">
+                <img src="bluegift.png" alt="Blue Gift">
+            </a>
+
+            <a class="gifts" href="link.png" onclick="celebrate(event, 'link.png')">
+                <img src="purplegift.png" alt="Purple Gift">
+            </a>
+        </div>
+
+        <h1>bon anniversaire</h1>
+        <img src="Zaitsza.png" class="bunny-img" alt="bunny">
+        <p>
+             "...for a soul as beautiful, patient, and loving as yours, i hope you feel how much i care for you..."
+                -adeline
+        </p>
+        <p>songs that feel like us ♡</p>
+        <a href="https://open.spotify.com/playlist/6Lxocv91xTWUg9FXd7SMXH?si=c832a18118f040bf" target="_blank" class="playlist">
+            listen here
+        </a>
+    </div>
+
+    <script>
+        const music = document.getElementById("music");
+
+        function celebrate(event, link) {
+            event.preventDefault();
+
+            music.play().catch((err) => {
+                console.log("Playback failed:", err);
+            });
+
+            confetti({
+                particleCount: 100 + Math.random() * 100,
+                spread: 60 + Math.random() * 40
+            });
+
+            setTimeout(() => {
+                window.open(link, "_blank");
+            }, 800);
+        }
+    </script>
+
+</body>
+</html>

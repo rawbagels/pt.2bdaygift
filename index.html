@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Card</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        html, body {
+    cursor: url('cursor2.png'), auto !important;
+}
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fff4ab 0%, #4b64a2 100%);
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .heart {
+            width: 250px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heart img {
+            width: 250px;
+            height: 250px;
+            display: block;
+            filter: drop-shadow(0 0 60px rgb(255, 204, 0));
+            animation: pulse 1.5s infinite;
+            transition: transform 0.2s ease;
+            pointer-events: none;
+        }
+
+        .heart:hover img {
+            transform: scale(1.2);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .open-text {
+            margin: 0;
+            font-family: 'Great Vibes', cursive;
+            font-size: 80px;
+            background: linear-gradient(270deg, #11852893, #4da1e5ac, #c157f38d);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            animation: gradientMove 6s ease infinite;
+        }
+
+          @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="heart" onclick="openCard()">
+            <img src="heartbutton.png" alt="Heart Button">
+        </div>
+        <p class="open-text">open me!</p>
+    </div>
+
+    <script>
+        function openCard() {
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                origin: { y: 0.6 }
+            });
+
+            setTimeout(() => {
+                window.location.href = "main.html";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
